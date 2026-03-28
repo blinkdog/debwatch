@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# lint
+
+set -uo pipefail
+
+status=0
+
+run() {
+    printf '\n> %s\n' "$*"
+    "$@"
+    local rc=$?
+    if (( rc != 0 )) && (( status == 0 )); then
+        status=$rc
+    fi
+    if (( rc != 0 )); then
+        printf 'failed: %s (exit %s)\n' "$*" "$rc"
+    fi
+    return 0
+}
+
+if ! command -v cargo-machete >/dev/null 2>&1; then
+    run cargo install cargo-machete
+fi
+run cargo machete --with-metadata
+
+run cargo fmt --all -- --check
+run cargo generate-lockfile --locked
+run cargo clippy --locked -- --deny warnings
+run cargo verify-project --locked
+run cargo doc --no-deps
+
+exit "$status"

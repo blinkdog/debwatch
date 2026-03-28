@@ -1,0 +1,15 @@
+[package]
+name = "debwatch"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+chrono = { version = "0.4.44", features = ["clock", "serde"] }
+clap = { version = "4.6.0", features = ["derive", "env"] }
+flate2 = "1.1.9"
+reqwest = { version = "0.13.2", default-features = false, features = ["blocking", "brotli", "deflate", "gzip", "rustls"] }
+rusqlite = { version = "0.39.0", features = ["bundled"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+xz2 = "0.1.7"
