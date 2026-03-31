@@ -1,0 +1,23 @@
+services:
+  postgresql:
+    image: postgres:18-alpine
+    container_name: debwatch-postgresql
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: debwatch
+      POSTGRES_USER: debwatch
+      POSTGRES_PASSWORD: debwatch
+    volumes:
+      - debwatch-postgresql-data:/var/lib/postgresql/data
+      - ../../sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U debwatch -d debwatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  debwatch-postgresql-data:
+    name: debwatch-postgresql-data
